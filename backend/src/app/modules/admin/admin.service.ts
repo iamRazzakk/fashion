@@ -96,7 +96,8 @@ const deleteAdmin = async (id: string) => {
 const getAdminProfile = async (user: JwtPayload) => {
     const profile = await Admin.findById(user.authId).lean().select('-password -authentication');
     if (!profile) {
-        throw new ApiError(StatusCodes.NOT_FOUND, 'Admin profile not found');
+        // Token is valid but the account is gone (deleted or DB reset): force re-login
+        throw new ApiError(StatusCodes.UNAUTHORIZED, 'Your account no longer exists. Please log in again.');
     }
     return profile;
 };

@@ -13,7 +13,7 @@ import { baseApi } from "../../utils/apiBaseQuery";
 import { getImageUrl } from "../../utils/imageUrl";
 import { removeToken } from "../../utils/storage";
 
-const AUTH_COOKIE_NAME = "cat-admin-token";
+const AUTH_COOKIE_NAME = "fashion_admin_token";
 
 export default function Header() {
   const router = useRouter();

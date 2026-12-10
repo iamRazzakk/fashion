@@ -2,7 +2,7 @@ import { baseURL } from '@/utils/BaseURL';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-const AUTH_COOKIE_NAME = 'cat-admin-token';
+const AUTH_COOKIE_NAME = 'fashion_admin_token';
 const PUBLIC_ASSET_REGEX = /\.(.*)$/;
 
 function parseJwt(token: string): { exp?: number; role?: string } | null {
@@ -25,8 +25,7 @@ function parseJwt(token: string): { exp?: number; role?: string } | null {
 
 export function middleware(request: NextRequest) {
   const token =
-    request.cookies.get(AUTH_COOKIE_NAME)?.value ||
-    request.cookies.get('projexpro_token')?.value;
+    request.cookies.get(AUTH_COOKIE_NAME)?.value;
   const { pathname } = request.nextUrl;
 
   const payload = token ? parseJwt(token) : null;
@@ -81,7 +80,6 @@ export function middleware(request: NextRequest) {
     const response = NextResponse.redirect(loginUrl);
     if (token) {
       response.cookies.delete(AUTH_COOKIE_NAME);
-      response.cookies.delete('projexpro_token');
     }
     return response;
   }
@@ -96,7 +94,6 @@ export function middleware(request: NextRequest) {
   if (isTokenExpired && isAuthRoute) {
     const response = NextResponse.next();
     response.cookies.delete(AUTH_COOKIE_NAME);
-    response.cookies.delete('projexpro_token');
     return response;
   }
 

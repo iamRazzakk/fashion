@@ -30,7 +30,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
     (state: { auth?: { token?: string | null } }) => state.auth?.token
   );
   const storageToken = typeof window !== "undefined" ? getToken() : null;
-  const cookieToken = getCookie("cat-admin-token");
+  const cookieToken = getCookie("fashion_admin_token");
 
   const hasToken = !!(reduxToken || storageToken || cookieToken);
 
@@ -45,10 +45,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
 
     if (!cookieToken && storageToken) {
       try {
-        document.cookie = `cat-admin-token=${encodeURIComponent(
-          storageToken
-        )}; path=/; SameSite=Lax`;
-        document.cookie = `projexpro_token=${encodeURIComponent(
+        document.cookie = `fashion_admin_token=${encodeURIComponent(
           storageToken
         )}; path=/; SameSite=Lax`;
       } catch {

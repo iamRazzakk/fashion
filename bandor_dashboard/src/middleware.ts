@@ -29,8 +29,7 @@ function parseJwt(token: string): JwtPayload | null {
 
 export function middleware(request: NextRequest) {
   const token =
-    request.cookies.get('projexpro_token')?.value ||
-    request.cookies.get('cat-admin-token')?.value;
+    request.cookies.get('fashion_user_token')?.value;
 
   const { pathname } = request.nextUrl;
   const isAuthRoute = pathname.startsWith('/auth');
@@ -47,8 +46,7 @@ export function middleware(request: NextRequest) {
     loginUrl.searchParams.set('from', pathname);
     const response = NextResponse.redirect(loginUrl);
     if (token) {
-      response.cookies.delete('projexpro_token');
-      response.cookies.delete('cat-admin-token');
+      response.cookies.delete('fashion_user_token');
     }
     return response;
   }
@@ -63,8 +61,7 @@ export function middleware(request: NextRequest) {
   // If expired token is present on auth route, delete dead cookies
   if (isExpired && isAuthRoute) {
     const response = NextResponse.next();
-    response.cookies.delete('projexpro_token');
-    response.cookies.delete('cat-admin-token');
+    response.cookies.delete('fashion_user_token');
     return response;
   }
 

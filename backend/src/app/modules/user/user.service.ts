@@ -276,9 +276,10 @@ const getProfile = async (user: JwtPayload) => {
         .lean()
         .select('-password -authentication');
     if (!isExistUser) {
+        // Token is valid but the account is gone (deleted or DB reset): force re-login
         throw new ApiError(
-            StatusCodes.NOT_FOUND,
-            'The requested profile not found or deleted.',
+            StatusCodes.UNAUTHORIZED,
+            'Your account no longer exists. Please log in again.',
         );
     }
 
