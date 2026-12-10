@@ -70,16 +70,6 @@ export default function RegisterPage() {
     return emailRegex.test(email);
   };
 
-  const isPersonalEmail = (email: string): boolean => {
-    const personalDomains = [
-      'gmail.com', 'yahoo.com', 'outlook.com', 'icloud.com',
-      'hotmail.com', 'aol.com', 'live.com', 'msn.com',
-      'protonmail.com', 'proton.me', 'mail.com', 'yandex.com', 'zoho.com'
-    ];
-    const domain = email.split('@')[1]?.toLowerCase().trim();
-    return personalDomains.includes(domain);
-  };
-
   const handleSubmit = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     const newErrors: RegisterErrors = {};
@@ -87,11 +77,9 @@ export default function RegisterPage() {
     if (!firstName.trim()) newErrors.firstName = 'First name is required';
     if (!lastName.trim()) newErrors.lastName = 'Last name is required';
     if (!email.trim()) {
-      newErrors.email = 'Business email address is required';
+      newErrors.email = 'Email address is required';
     } else if (!validateEmail(email)) {
       newErrors.email = 'Please enter a valid email address';
-    } else if (isPersonalEmail(email)) {
-      newErrors.email = 'Personal email domains are not accepted. Please use your company email address.';
     }
 
     if (!userName.trim()) {
@@ -252,10 +240,10 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Business Email Address */}
+            {/* Email Address */}
             <div>
               <label htmlFor="email" className="block text-xs font-semibold text-gray-800 mb-1">
-                Business Email Address
+                Email Address
               </label>
               <input
                 id="email"
@@ -265,14 +253,11 @@ export default function RegisterPage() {
                   setEmail(e.target.value);
                   if (errors.email) setErrors({ ...errors, email: '' });
                 }}
-                placeholder="you@company.com"
+                placeholder="you@example.com"
                 className={`w-full h-10 px-3.5 bg-[#FAFAFB] border ${
                   errors.email ? 'border-red-500' : 'border-gray-200'
                 } rounded-[10px] text-xs text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-[#2E0F59] focus:outline-none focus:ring-1 focus:ring-[#2E0F59] transition-all`}
               />
-              <p className="mt-1 text-[11px] text-gray-400 leading-tight font-normal">
-                Use your company email. Personal domains (Gmail, Yahoo, Outlook.com, iCloud, and similar) are not accepted.
-              </p>
               {errors.email && (
                 <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.email}</p>
               )}
