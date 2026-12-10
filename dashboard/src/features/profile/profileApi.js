@@ -4,7 +4,8 @@ export const profileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     myProfile: builder.query({
       query: () => ({
-        url: "/user/me",
+        // Admins live in the Admin collection, so /user/me can't find them (it returns 401 and logs the admin out)
+        url: "/admin/me",
         method: "GET",
       }),
       providesTags: ["Profile"],
@@ -12,7 +13,7 @@ export const profileApi = baseApi.injectEndpoints({
 
     updateProfile: builder.mutation({
       query: (data) => ({
-        url: "/user/profile",
+        url: "/admin/me",
         method: "PATCH",
         body: data,
       }),

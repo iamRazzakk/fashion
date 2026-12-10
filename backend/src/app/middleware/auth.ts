@@ -44,6 +44,8 @@ const auth =
 
                     next()
                 } catch (error) {
+                    // Keep our own errors (e.g. the 403 role check above) instead of turning them into 401
+                    if (error instanceof ApiError) throw error
                     if (error instanceof Error && error.name === 'TokenExpiredError') {
                         throw new ApiError(StatusCodes.UNAUTHORIZED, 'Access Token has expired')
                     }
@@ -102,6 +104,8 @@ export const tempAuth =
 
                     next()
                 } catch (error) {
+                    // Keep our own errors (e.g. the 403 role check above) instead of turning them into 401
+                    if (error instanceof ApiError) throw error
                     if (error instanceof Error && error.name === 'TokenExpiredError') {
                         throw new ApiError(StatusCodes.UNAUTHORIZED, 'Access Token has expired')
                     }
