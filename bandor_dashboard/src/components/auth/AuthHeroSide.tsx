@@ -18,12 +18,12 @@ export default function AuthHeroSide() {
         quality={90}
       />
 
-      {/* Deep Purple Gradient Overlay balancing vivid architectural view and crisp text contrast */}
+      {/* Purple overlay runs left to right: dense over the first third, then fades out so the rest of the photo stays clear */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(31, 11, 67, 0.05) 0%, rgba(31, 11, 67, 0.15) 30%, rgba(31, 11, 67, 0.48) 58%, rgba(31, 11, 67, 0.80) 76%, rgba(29, 9, 63, 0.95) 90%, #1F0B43 100%)",
+            "linear-gradient(90deg, rgba(31, 11, 67, 0.85) 0%, rgba(31, 11, 67, 0.72) 30%, rgba(31, 11, 67, 0.45) 48%, rgba(31, 11, 67, 0.15) 62%, rgba(31, 11, 67, 0) 75%)",
         }}
       />
 
