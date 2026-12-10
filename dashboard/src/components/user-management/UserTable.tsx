@@ -2,6 +2,12 @@
 
 import React from "react";
 import { Loader2, MoreHorizontal, Shield, UserCheck, UserX } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { UserItem, UserRole, UserStatus } from "./types";
 
 interface UserTableProps {
@@ -48,7 +54,8 @@ export default function UserTable({
   return (
     <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        {/* min width keeps columns readable; on narrow screens the wrapper scrolls horizontally */}
+        <table className="w-full min-w-[820px] text-left border-collapse">
           <thead>
             <tr className="border-b border-[#E5E7EB] text-gray-500 text-xs font-medium">
               <th className="py-4 px-5 font-medium">Name / Email</th>
@@ -98,37 +105,43 @@ export default function UserTable({
                         <td className="py-4 px-5 text-gray-600 font-normal">{user.joinedDate}</td>
 
                         {/* Actions */}
-                        <td className="py-4 px-5 text-center relative">
-                          <button
-                            type="button"
-                            onClick={() => setActiveMenuId(activeMenuId === user.id ? null : user.id)}
-                            className="px-2.5 py-1.5 bg-[#FFFFFF] hover:bg-gray-50 border border-[#E5E7EB] rounded-md text-gray-600 hover:text-gray-900 transition-all cursor-pointer inline-flex items-center justify-center"
-                            title="Actions"
+                        <td className="py-4 px-5 text-center">
+                          {/* Menu renders in a portal, so the table's overflow (horizontal scroll) can't clip it */}
+                          <DropdownMenu
+                            open={activeMenuId === user.id}
+                            onOpenChange={(open) => setActiveMenuId(open ? user.id : null)}
                           >
-                            <MoreHorizontal className="w-4 h-4" />
-                          </button>
-
-                          {activeMenuId === user.id && (
-                            <div className="absolute right-6 top-12 w-44 bg-white border border-gray-200 rounded-xl shadow-xl z-30 py-1 text-left animate-in fade-in zoom-in-95 duration-100">
+                            <DropdownMenuTrigger asChild>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setSelectedUserDetail(user);
-                                  setActiveMenuId(null);
-                                }}
-                                className="w-full px-3.5 py-3 text-xs font-medium cursor-pointer text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2"
+                                className="px-2.5 py-1.5 bg-[#FFFFFF] hover:bg-gray-50 border border-[#E5E7EB] rounded-md text-gray-600 hover:text-gray-900 transition-all cursor-pointer inline-flex items-center justify-center"
+                                title="Actions"
+                              >
+                                <MoreHorizontal className="w-4 h-4" />
+                              </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
+                              align="end"
+                              className="w-44 bg-white border border-gray-200 rounded-xl shadow-xl py-1"
+                            >
+                              <DropdownMenuItem
+                                onSelect={() => setSelectedUserDetail(user)}
+                                className="px-3.5 py-3 text-xs font-medium cursor-pointer text-gray-700 flex items-center gap-2"
                               >
                                 <Shield className="w-3.5 h-3.5 text-gray-500" />
                                 <span>View Full Profile</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => toggleUserStatus(user)}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                // Keep the menu open to show the spinner; the page closes it when the request ends
+                                onSelect={(e) => {
+                                  e.preventDefault();
+                                  toggleUserStatus(user);
+                                }}
                                 disabled={updatingId === user.id}
-                                className={`w-full px-3.5 py-3 cursor-pointer text-xs font-medium transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed ${
+                                className={`px-3.5 py-3 cursor-pointer text-xs font-medium flex items-center gap-2 ${
                                   user.status === "Suspended"
-                                    ? "text-emerald-600 hover:bg-emerald-50"
-                                    : "text-red-600 hover:bg-red-50"
+                                    ? "text-emerald-600 focus:bg-emerald-50 focus:text-emerald-700"
+                                    : "text-red-600 focus:bg-red-50 focus:text-red-700"
                                 }`}
                               >
                                 {updatingId === user.id ? (
@@ -139,9 +152,9 @@ export default function UserTable({
                                   <UserX className="w-3.5 h-3.5" />
                                 )}
                                 <span>{user.status === "Suspended" ? "Activate User" : "Suspend User"}</span>
-                              </button>
-                            </div>
-                          )}
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
                         </td>
                       </tr>
                     ))}
