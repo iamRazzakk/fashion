@@ -1,0 +1,9 @@
+node_modules
+uploads
+logs
+dist
+.idea/
+serviceAccountKey.json
+config.bat
+
+.env
