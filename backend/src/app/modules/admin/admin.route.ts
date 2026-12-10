@@ -85,6 +85,13 @@ router.patch(
 );
 
 router.patch(
+    '/users/:id/status',
+    auth(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+    validateRequest(AdminValidations.updateUserStatusZodSchema),
+    AdminController.updateUserStatus
+);
+
+router.patch(
     '/property-managers/:id/approval',
     auth(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
     validateRequest(AdminValidations.managePropertyManagerApprovalZodSchema),

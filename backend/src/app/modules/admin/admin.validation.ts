@@ -37,7 +37,16 @@ export const manageUserApprovalZodSchema = z.object({
 
 export const managePropertyManagerApprovalZodSchema = manageUserApprovalZodSchema;
 
+export const updateUserStatusZodSchema = z.object({
+  body: z.object({
+    status: z.enum([USER_STATUS.ACTIVE, USER_STATUS.RESTRICTED], {
+      required_error: "Status is required (active or restricted)",
+    }),
+  }),
+});
+
 export const AdminValidations = {
+  updateUserStatusZodSchema,
   createAdminZodSchema,
   updateAdminZodSchema,
   manageUserApprovalZodSchema,

@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ROLE_FILTERS, STATUS_FILTERS } from "./types";
 
 interface UserFiltersBarProps {
   searchQuery: string;
@@ -16,8 +17,8 @@ interface UserFiltersBarProps {
   setSelectedRoleFilter: (role: string) => void;
   selectedStatusFilter: string;
   setSelectedStatusFilter: (status: string) => void;
-  filteredCount: number;
   totalCount: number;
+  isFetching?: boolean;
 }
 
 export default function UserFiltersBar({
@@ -27,8 +28,8 @@ export default function UserFiltersBar({
   setSelectedRoleFilter,
   selectedStatusFilter,
   setSelectedStatusFilter,
-  filteredCount,
   totalCount,
+  isFetching,
 }: UserFiltersBarProps) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -37,7 +38,7 @@ export default function UserFiltersBar({
         <div className="relative w-full sm:w-64">
           <input
             type="text"
-            placeholder="Search by name or email..."
+            placeholder="Search by name, username or email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full px-4 py-3.5 bg-[#FFFFFF] border border-[#E5E7EB] rounded-md text-xs font-medium text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#8E25E3]/40 transition-colors"
@@ -50,15 +51,11 @@ export default function UserFiltersBar({
             <SelectValue placeholder="All Roles" />
           </SelectTrigger>
           <SelectContent className="bg-white border border-gray-200 text-xs font-medium text-gray-800 shadow-md">
-            <SelectItem value="All Roles">All Roles</SelectItem>
-            <SelectItem value="Service Provider">Service Provider</SelectItem>
-            <SelectItem value="Contractor">Contractor</SelectItem>
-            <SelectItem value="Property Manager">Property Manager</SelectItem>
-            <SelectItem value="Property Owner">Property Owner</SelectItem>
-            <SelectItem value="Property Partner">Property Partner</SelectItem>
-            <SelectItem value="Vendor">Vendor</SelectItem>
-            <SelectItem value="Admin Asst.">Admin Asst.</SelectItem>
-            <SelectItem value="Admin">Admin</SelectItem>
+            {ROLE_FILTERS.map((r) => (
+              <SelectItem key={r.label} value={r.label}>
+                {r.label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
 
@@ -68,17 +65,18 @@ export default function UserFiltersBar({
             <SelectValue placeholder="All Statuses" />
           </SelectTrigger>
           <SelectContent className="bg-white border border-gray-200 text-xs font-medium text-gray-800 shadow-md">
-            <SelectItem value="All Statuses">All Statuses</SelectItem>
-            <SelectItem value="Active">Active</SelectItem>
-            <SelectItem value="Pending">Pending</SelectItem>
-            <SelectItem value="Suspended">Suspended</SelectItem>
+            {STATUS_FILTERS.map((s) => (
+              <SelectItem key={s.label} value={s.label}>
+                {s.label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
 
       {/* Counter Badge */}
       <div className="text-xs font-medium text-gray-500 shrink-0">
-        {filteredCount} of {totalCount} users
+        {isFetching ? "Loading..." : `${totalCount} ${totalCount === 1 ? "user" : "users"}`}
       </div>
     </div>
   );

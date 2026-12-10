@@ -86,6 +86,16 @@ const manageUserApproval = catchAsync(async (req: Request, res: Response) => {
 
 const managePropertyManagerApproval = manageUserApproval;
 
+const updateUserStatus = catchAsync(async (req: Request, res: Response) => {
+    const result = await AdminServices.updateUserStatus(req.params.id as string, req.body);
+    sendResponse(res, {
+        statusCode: StatusCodes.OK,
+        success: true,
+        message: req.body.status === 'restricted' ? 'User suspended successfully' : 'User activated successfully',
+        data: result,
+    });
+});
+
 const getAllPropertyManagers = catchAsync(async (req: Request, res: Response) => {
     const result = await AdminServices.getAllPropertyManagers(req.query);
     sendResponse(res, {
@@ -146,6 +156,7 @@ export const AdminController = {
     updateAdminProfile,
     manageUserApproval,
     managePropertyManagerApproval,
+    updateUserStatus,
     getAllPropertyManagers,
     getAllServiceProviders,
     getDashboardOverview,

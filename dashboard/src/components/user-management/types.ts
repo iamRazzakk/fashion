@@ -1,145 +1,74 @@
-export type UserRole =
-  | "Service Provider"
-  | "Property Manager"
-  | "Contractor"
-  | "Property Owner"
-  | "Property Partner"
-  | "Vendor"
-  | "Admin Asst."
-  | "Admin";
+export type UserRole = "Property Manager" | "Service Provider";
 
-export type UserStatus = "Active" | "Pending" | "Suspended";
+export type UserStatus = "Active" | "Pending" | "Rejected" | "Suspended";
 
 export type UserItem = {
   id: string;
   name: string;
   email: string;
   username: string;
+  phone: string;
   role: UserRole;
   status: UserStatus;
+  verified: boolean;
+  profileCompletion: number;
   joinedDate: string;
-  lastLogin: string;
 };
 
-export const initialUsersList: UserItem[] = [
-  {
-    id: "USR-001",
-    name: "James Okafor",
-    email: "j.okafor@gmail.com",
-    username: "diaz1",
-    role: "Service Provider",
-    status: "Pending",
-    joinedDate: "Jun 25, 2026",
-    lastLogin: "Never",
-  },
-  {
-    id: "USR-002",
-    name: "Nina Patel",
-    email: "n.patel@properties.com",
-    username: "nichol21",
-    role: "Property Manager",
-    status: "Active",
-    joinedDate: "Mar 3, 2026",
-    lastLogin: "Yesterday",
-  },
-  {
-    id: "USR-003",
-    name: "Carlos Rivera",
-    email: "carlos.r@email.com",
-    username: "bka4",
-    role: "Contractor",
-    status: "Active",
-    joinedDate: "Feb 20, 2026",
-    lastLogin: "Jun 24, 2026",
-  },
-  {
-    id: "USR-004",
-    name: "Tom Wilson",
-    email: "t.wilson@contracting.com",
-    username: "kubah5",
-    role: "Contractor",
-    status: "Active",
-    joinedDate: "Jan 30, 2026",
-    lastLogin: "Jun 22, 2026",
-  },
-  {
-    id: "USR-005",
-    name: "Lisa Park",
-    email: "lisa.p@realty.com",
-    username: "lsosh6",
-    role: "Property Manager",
-    status: "Active",
-    joinedDate: "Nov 12, 2025",
-    lastLogin: "Jun 25, 2026",
-  },
-  {
-    id: "USR-006",
-    name: "Alex Morgan",
-    email: "alex.m@projexpro.com",
-    username: "alexm",
-    role: "Admin",
-    status: "Active",
-    joinedDate: "Jan 15, 2026",
-    lastLogin: "Today",
-  },
-  {
-    id: "USR-007",
-    name: "David Sterling",
-    email: "david.s@sterling.com",
-    username: "dsterling",
-    role: "Property Manager",
-    status: "Active",
-    joinedDate: "Apr 10, 2026",
-    lastLogin: "Jun 20, 2026",
-  },
-  {
-    id: "USR-008",
-    name: "Elena Rostova",
-    email: "elena@sparkleclean.com",
-    username: "erostova",
-    role: "Service Provider",
-    status: "Pending",
-    joinedDate: "May 5, 2026",
-    lastLogin: "Never",
-  },
-  {
-    id: "USR-009",
-    name: "Robert Vance",
-    email: "robert@vance.com",
-    username: "rvance",
-    role: "Property Owner",
-    status: "Active",
-    joinedDate: "Feb 1, 2026",
-    lastLogin: "Jun 18, 2026",
-  },
-  {
-    id: "USR-010",
-    name: "Marcus Sterling",
-    email: "m.sterling@apexpartner.com",
-    username: "msterling",
-    role: "Property Partner",
-    status: "Active",
-    joinedDate: "Mar 14, 2026",
-    lastLogin: "Today",
-  },
-  {
-    id: "USR-011",
-    name: "David Miller",
-    email: "david@fastflowvendor.com",
-    username: "dmiller",
-    role: "Vendor",
-    status: "Active",
-    joinedDate: "Jan 12, 2026",
-    lastLogin: "Yesterday",
-  },
-  {
-    id: "USR-012",
-    name: "Samantha Wright",
-    email: "s.wright@projexpro.com",
-    username: "swright",
-    role: "Admin Asst.",
-    status: "Active",
-    joinedDate: "Apr 02, 2026",
-    lastLogin: "Today",
-  },
+// Shape of a user as returned by GET /user (only the fields this page reads)
+export type ApiUser = {
+  _id: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  userName?: string;
+  phone?: string;
+  contactNumber?: string;
+  role?: string;
+  status?: string;
+  approvalStatus?: string;
+  verified?: boolean;
+  profileCompletionPercentage?: number;
+  createdAt?: string;
+};
+
+export const ROLE_FILTERS: { label: string; value: string }[] = [
+  { label: "All Roles", value: "" },
+  { label: "Property Manager", value: "property_manager" },
+  { label: "Service Provider", value: "service_provider" },
 ];
+
+// Each status filter maps to backend query params (status = account state, approvalStatus = review state)
+export const STATUS_FILTERS: { label: string; params: Record<string, string> }[] = [
+  { label: "All Statuses", params: { status: "active,restricted" } },
+  { label: "Active", params: { status: "active", approvalStatus: "approved" } },
+  { label: "Pending", params: { status: "active", approvalStatus: "pending,resubmitted" } },
+  { label: "Rejected", params: { status: "active", approvalStatus: "rejected" } },
+  { label: "Suspended", params: { status: "restricted" } },
+];
+
+const getStatus = (u: ApiUser): UserStatus => {
+  if (u.status === "restricted") return "Suspended";
+  if (u.approvalStatus === "approved") return "Active";
+  if (u.approvalStatus === "rejected") return "Rejected";
+  return "Pending";
+};
+
+export const toUserItem = (u: ApiUser): UserItem => ({
+  id: u._id,
+  name: `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() || "Unnamed user",
+  email: u.email ?? "",
+  username: u.userName ?? "",
+  phone: u.phone || u.contactNumber || "",
+  role: u.role === "service_provider" ? "Service Provider" : "Property Manager",
+  status: getStatus(u),
+  verified: Boolean(u.verified),
+  profileCompletion: u.profileCompletionPercentage ?? 0,
+  joinedDate: u.createdAt
+    ? new Date(u.createdAt).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "—",
+});

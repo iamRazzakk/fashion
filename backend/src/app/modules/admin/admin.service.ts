@@ -108,7 +108,21 @@ const updateAdminProfile = async (user: JwtPayload, payload: Partial<IAdmin>) =>
         throw new ApiError(StatusCodes.NOT_FOUND, 'Admin profile not found');
     }
 
-    const result = await Admin.findByIdAndUpdate(user.authId, payload, { new: true }).select('-password -authentication');
+    // Only personal details: role, status, email and password must not be changeable through this endpoint
+    const allowedFields = ['firstName', 'lastName', 'phone', 'contactNumber', 'image'] as const;
+    const updateData: Partial<IAdmin> = {};
+    allowedFields.forEach((field) => {
+        const value = (payload as Record<string, unknown>)[field];
+        if (typeof value === 'string') {
+            (updateData as Record<string, unknown>)[field] = value.trim();
+        }
+    });
+
+    if (updateData.firstName === '' || updateData.lastName === '') {
+        throw new ApiError(StatusCodes.BAD_REQUEST, 'First name and last name cannot be empty');
+    }
+
+    const result = await Admin.findByIdAndUpdate(user.authId, updateData, { new: true }).select('-password -authentication');
     return result;
 };
 
@@ -142,6 +156,29 @@ const manageUserApproval = async (
 };
 
 const managePropertyManagerApproval = manageUserApproval;
+
+// Suspend (restricted) or re-activate a user account from the admin panel
+const updateUserStatus = async (
+    id: string,
+    payload: { status: USER_STATUS.ACTIVE | USER_STATUS.RESTRICTED }
+) => {
+    const user = await User.findById(id);
+    if (!user || user.status === USER_STATUS.DELETED) {
+        throw new ApiError(StatusCodes.NOT_FOUND, 'User account not found');
+    }
+
+    // restrictionLeftAt = null marks an admin suspension (no end time), unlike the timed login lockout
+    const result = await User.findByIdAndUpdate(
+        id,
+        {
+            status: payload.status,
+            'authentication.restrictionLeftAt': null,
+            'authentication.wrongLoginAttempts': 0,
+        },
+        { new: true }
+    ).select('-password -authentication');
+    return result;
+};
 
 const getAllPropertyManagers = async (query: Record<string, unknown>) => {
     const userQueryBuilder = new QueryBuilder(
@@ -684,6 +721,7 @@ export const AdminServices = {
     updateAdminProfile,
     manageUserApproval,
     managePropertyManagerApproval,
+    updateUserStatus,
     getAllPropertyManagers,
     getAllServiceProviders,
     getDashboardOverview,

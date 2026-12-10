@@ -54,7 +54,15 @@ const handleLoginLogic = async (payload: ILoginData, isUserExist: IUser):Promise
   }
 
   if (status === USER_STATUS.RESTRICTED) {
-    if (restrictionLeftAt && new Date() < restrictionLeftAt) {
+    // No end time means an admin suspended the account: keep it blocked until an admin re-activates it
+    if (!restrictionLeftAt) {
+      throw new ApiError(
+        StatusCodes.FORBIDDEN,
+        'Your account has been suspended. Please contact support.',
+      )
+    }
+
+    if (new Date() < restrictionLeftAt) {
       const remainingMinutes = Math.ceil(
         (restrictionLeftAt.getTime() - Date.now()) / 60000,
       )

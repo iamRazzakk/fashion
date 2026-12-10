@@ -79,6 +79,34 @@ export const userApi = baseApi.injectEndpoints({
             }),
         }),
 
+        // User management list: server-side search, filters and pagination
+        getAllUsers: builder.query({
+            query: (params = {}) => {
+                const queryParams = new URLSearchParams();
+                Object.entries(params).forEach(([key, value]) => {
+                    if (value !== undefined && value !== null && value !== "") {
+                        queryParams.append(key, String(value));
+                    }
+                });
+                const queryString = queryParams.toString();
+                return {
+                    url: `/user${queryString ? `?${queryString}` : ""}`,
+                    method: "GET",
+                };
+            },
+            providesTags: ["user"],
+        }),
+
+        // Suspend ("restricted") or re-activate ("active") a user
+        updateUserStatus: builder.mutation({
+            query: ({ id, status }) => ({
+                url: `/admin/users/${id}/status`,
+                method: "PATCH",
+                body: { status },
+            }),
+            invalidatesTags: ["user"],
+        }),
+
         deleteUser: builder.mutation({
             query: (id) => ({
                 url: `/user/${id}`,
@@ -100,6 +128,8 @@ export const {
     useApproveRejectUserByAdminMutation,
     useUpdatePartnerByAdminMutation,
     useDeleteUserMutation,
+    useGetAllUsersQuery,
+    useUpdateUserStatusMutation,
 } = userApi;
 
 

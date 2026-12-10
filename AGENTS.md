@@ -40,9 +40,9 @@ There is no separate public website. Both frontends call the backend through RTK
 | `/invoices` | ✅ | Invoice ledger (property invoices, vendor payments, commissions): `GET /admin/invoices-ledger`. Mock data in `components/invoices/types.ts` is unused leftover. |
 | `/notifications` | ✅ | Notification list: `GET /notification` |
 | Header bell | ✅ | Unread count: `GET /notification/unread-count` |
-| `/user-management` | ❌ | Static list (`initialUsersList`); actions only change local state |
+| `/user-management` | ✅ | User list with server-side search, role/status filters and pagination: `GET /user`. Suspend / activate: `PATCH /admin/users/:id/status` (`restricted` blocks login until re-activated) |
 | `/property-review` | ❌ | Static list (`initialPropertiesList`); approve/reject only change local state |
-| `/settings` | ❌ | Hard-coded form values; "Save" only shows a toast |
+| `/settings` | ⚠️ | General tab: own profile `GET/PATCH /admin/me` (first/last name, phone; email, role and status are read-only). Security tab (change password) is still static |
 | `/unauthorized` | — | Static page |
 
 ---
@@ -112,7 +112,7 @@ There is no separate public website. Both frontends call the backend through RTK
 
 ## Open TODOs (frontend)
 1. `bandor_dashboard/notifications`: replace mock data with `GET /notification`.
-2. Admin `user-management`, `property-review` and `settings`: wire them to the backend.
+2. Admin `property-review` and the `settings` Security tab (change password): wire them to the backend.
 3. Admin `property-managers` stats cards: replace the static JSON with real data.
 4. Optional: subscribe to `notification::<userId>` over socket.io for live updates in both dashboards.
 5. Rebrand "ProjeXPro" strings and decide which fashion features replace the property-management domain.
