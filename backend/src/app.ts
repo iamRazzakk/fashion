@@ -9,6 +9,7 @@ import rateLimit from 'express-rate-limit';
 import ApiError from "./errors/ApiError";
 import compression from "compression";
 import handleStripeWebhook from "./stripe/handleStripeWebhook";
+import { corsOptions } from "./config/cors";
 const app = express();
 
 const limiter = rateLimit({
@@ -34,7 +35,7 @@ app.use(Morgan.errorHandler);
 
 
 //body parser
-app.use(cors());
+app.use(cors(corsOptions));
 
 // Stripe Webhook endpoints with raw body parser (supports both /webhook and /api/v1/webhook)
 app.post('/webhook',

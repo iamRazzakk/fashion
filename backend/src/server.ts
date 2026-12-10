@@ -3,6 +3,7 @@ import mongoose from 'mongoose'
 import { Server } from 'socket.io'
 import app from './app'
 import config from './config'
+import { allowedOrigins } from './config/cors'
 import { errorLogger, logger } from './shared/logger'
 import { socketHelper } from './helpers/socketHelper'
 import { UserServices } from './app/modules/user/user.service'
@@ -38,7 +39,8 @@ async function main() {
         const io = new Server(server, {
             pingTimeout: 60000,
             cors: {
-                origin: '*',
+                origin: allowedOrigins,
+                credentials: true,
             },
         })
 
