@@ -23,15 +23,7 @@ export default function AuthHeroSide() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(90deg, rgba(31, 11, 67, 0.92) 0%, rgba(31, 11, 67, 0.78) 33%, rgba(31, 11, 67, 0.35) 48%, rgba(31, 11, 67, 0) 62%)",
-        }}
-      />
-      {/* Light bottom scrim so the part of the headline past the first third stays readable */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-1/2 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(0deg, rgba(31, 11, 67, 0.55) 0%, rgba(31, 11, 67, 0.2) 45%, rgba(31, 11, 67, 0) 100%)",
+            "linear-gradient(90deg, rgba(31, 11, 67, 0.85) 0%, rgba(31, 11, 67, 0.72) 30%, rgba(31, 11, 67, 0.45) 48%, rgba(31, 11, 67, 0.15) 62%, rgba(31, 11, 67, 0) 75%)",
         }}
       />
 
