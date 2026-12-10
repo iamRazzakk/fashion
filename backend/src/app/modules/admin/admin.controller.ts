@@ -25,7 +25,7 @@ const getAllAdmins = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getSingleAdmin = catchAsync(async (req: Request, res: Response) => {
-    const result = await AdminServices.getSingleAdmin(req.params.id);
+    const result = await AdminServices.getSingleAdmin(req.params.id as string);
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
@@ -35,7 +35,7 @@ const getSingleAdmin = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateAdmin = catchAsync(async (req: Request, res: Response) => {
-    const result = await AdminServices.updateAdmin(req.params.id, req.body);
+    const result = await AdminServices.updateAdmin(req.params.id as string, req.body);
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
@@ -45,7 +45,7 @@ const updateAdmin = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteAdmin = catchAsync(async (req: Request, res: Response) => {
-    const result = await AdminServices.deleteAdmin(req.params.id);
+    const result = await AdminServices.deleteAdmin(req.params.id as string);
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
@@ -75,7 +75,7 @@ const updateAdminProfile = catchAsync(async (req: Request, res: Response) => {
 });
 
 const manageUserApproval = catchAsync(async (req: Request, res: Response) => {
-    const result = await AdminServices.manageUserApproval(req.params.id, req.body);
+    const result = await AdminServices.manageUserApproval(req.params.id as string, req.body);
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,

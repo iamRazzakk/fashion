@@ -16,7 +16,7 @@ const createPlan = catchAsync(async (req: Request, res: Response) => {
 })
 
 const updatePlan = catchAsync(async (req: Request, res: Response) => {
-    const result = await PackageService.updatePlanToDB(req.params.id, req.body);
+    const result = await PackageService.updatePlanToDB(req.params.id as string, req.body);
 
     sendResponse(res, {
         statusCode: StatusCodes.OK,
@@ -38,7 +38,7 @@ const getPlan = catchAsync(async (req: Request, res: Response) => {
 })
 
 const planDetails = catchAsync(async (req: Request, res: Response) => {
-    const result = await PackageService.getPlanDetailsFromDB(req.params.id);
+    const result = await PackageService.getPlanDetailsFromDB(req.params.id as string);
 
     sendResponse(res, {
         statusCode: StatusCodes.OK,
@@ -50,7 +50,7 @@ const planDetails = catchAsync(async (req: Request, res: Response) => {
 
 
 const deletePlan = catchAsync(async (req: Request, res: Response) => {
-    const result = await PackageService.deletePlanToDB(req.params.id);
+    const result = await PackageService.deletePlanToDB(req.params.id as string);
 
     sendResponse(res, {
         statusCode: StatusCodes.OK,

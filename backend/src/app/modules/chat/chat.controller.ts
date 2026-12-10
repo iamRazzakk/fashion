@@ -32,7 +32,7 @@ const getChat = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteChat = catchAsync(async (req: Request, res: Response) => {
-    await ChatService.deleteChatFromDB(req.params.id, req.user.id);
+    await ChatService.deleteChatFromDB(req.params.id as string, req.user.id);
 
     sendResponse(res, {
         statusCode: StatusCodes.OK,

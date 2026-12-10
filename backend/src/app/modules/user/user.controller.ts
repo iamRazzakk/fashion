@@ -28,7 +28,7 @@ const getAllUser = catchAsync(async (req: Request, res: Response) => {
 })
 
 const getSingleUser = catchAsync(async (req: Request, res: Response) => {
-  const result = await UserServices.getSingleUser(req.params.id)
+  const result = await UserServices.getSingleUser(req.params.id as string)
   sendResponse<IUser>(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -38,7 +38,7 @@ const getSingleUser = catchAsync(async (req: Request, res: Response) => {
 })
 
 const deleteUser = catchAsync(async (req: Request, res: Response) => {
-  const result = await UserServices.deleteUser(req.params.id)
+  const result = await UserServices.deleteUser(req.params.id as string)
   sendResponse<IUser>(res, {
     statusCode: StatusCodes.OK,
     success: true,

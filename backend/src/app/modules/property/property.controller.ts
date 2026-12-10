@@ -55,7 +55,7 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
 
 // Get Single Property
 const getSingleProperty = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params;
+  const { id } = req.params as Record<string, string>;
   const userId = req.user?.authId || req.user?.id;
   const isPropertyManager = req.user?.role === USER_ROLES.PROPERTY_MANAGER;
 
@@ -71,7 +71,7 @@ const getSingleProperty = catchAsync(async (req: Request, res: Response) => {
 
 // Update Property
 const updateProperty = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params;
+  const { id } = req.params as Record<string, string>;
   const userId = req.user.authId || req.user.id;
   const isAdmin = req.user.role === "admin" || req.user.role === "super_admin";
   const payload = req.body;
@@ -92,7 +92,7 @@ const updateProperty = catchAsync(async (req: Request, res: Response) => {
 
 // Delete Property
 const deleteProperty = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params;
+  const { id } = req.params as Record<string, string>;
   const userId = req.user.authId || req.user.id;
   const isAdmin = req.user.role === "admin" || req.user.role === "super_admin";
 

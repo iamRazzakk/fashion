@@ -30,7 +30,7 @@ const getAllReviews = catchAsync(async (req, res) => {
 
 // get single review
 const getSingleReview = catchAsync(async (req, res) => {
-  const id = req.params.id
+  const id = req.params.id as string
   const result = await ReviewService.getSingleReview(id)
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -42,7 +42,7 @@ const getSingleReview = catchAsync(async (req, res) => {
 
 // delete review
 const deleteReview = catchAsync(async (req, res) => {
-  const id = req.params.id
+  const id = req.params.id as string
   const result = await ReviewService.deleteReview(id)
   sendResponse(res, {
     statusCode: StatusCodes.OK,

@@ -30,7 +30,7 @@ const getAllPublics = catchAsync(async (req: Request, res: Response) => {
 })
 
 const deletePublic = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as Record<string, string>
   const result = await PublicServices.deletePublic(id)
 
   sendResponse(res, {
@@ -78,7 +78,7 @@ const createFaq = catchAsync(async (req: Request, res: Response) => {
 })
 
 const updateFaq = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as Record<string, string>
   const faqData = req.body
   const result = await PublicServices.updateFaq(id, faqData)
 
@@ -91,7 +91,7 @@ const updateFaq = catchAsync(async (req: Request, res: Response) => {
 })
 
 const getSingleFaq = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as Record<string, string>
   const result = await PublicServices.getSingleFaq(id)
 
   sendResponse(res, {
@@ -114,7 +114,7 @@ const getAllFaqs = catchAsync(async (req: Request, res: Response) => {
 })
 
 const deleteFaq = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as Record<string, string>
   const result = await PublicServices.deleteFaq(id)
 
   sendResponse(res, {

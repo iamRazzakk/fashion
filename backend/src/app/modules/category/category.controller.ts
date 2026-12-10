@@ -29,7 +29,7 @@ const getAllCategories = catchAsync(async (req: Request, res: Response) => {
 
 // Get sub-categories for a parent category
 const getSubCategoriesByParent = catchAsync(async (req: Request, res: Response) => {
-  const { parentId } = req.params;
+  const { parentId } = req.params as Record<string, string>;
   const result = await CategoryServices.getSubCategoriesByParent(parentId);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -41,7 +41,7 @@ const getSubCategoriesByParent = catchAsync(async (req: Request, res: Response) 
 
 // Get single category
 const getSingleCategory = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params;
+  const { id } = req.params as Record<string, string>;
   const result = await CategoryServices.getSingleCategory(id);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -53,7 +53,7 @@ const getSingleCategory = catchAsync(async (req: Request, res: Response) => {
 
 // Update category
 const updateCategory = catchAsync(async (req: Request, res: Response) => {
-  const id = req.params.id;
+  const id = req.params.id as string;
   const payload = req.body;
   const result = await CategoryServices.updateCategory(id, payload);
   sendResponse(res, {
@@ -66,7 +66,7 @@ const updateCategory = catchAsync(async (req: Request, res: Response) => {
 
 // Delete category
 const deleteCategory = catchAsync(async (req: Request, res: Response) => {
-  const id = req.params.id;
+  const id = req.params.id as string;
   const result = await CategoryServices.deleteCategory(id);
   sendResponse(res, {
     statusCode: StatusCodes.OK,

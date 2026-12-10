@@ -17,7 +17,7 @@ const sendMessage = catchAsync(async (req: Request, res: Response) => {
 
 const getMessage = catchAsync(async (req: Request, res: Response) => {
   const messages = await MessageService.getMessageFromDB(
-    req.params.id,
+    req.params.id as string,
     req.user,
     req.query
   );
@@ -31,7 +31,7 @@ const getMessage = catchAsync(async (req: Request, res: Response) => {
 
 const updateMessage = catchAsync(async (req: Request, res: Response) => {
   const result = await MessageService.updateMessageToDB(
-    req.params.id,
+    req.params.id as string,
     req.user.id,
     req.body
   );
@@ -54,7 +54,7 @@ const getUnreadCount = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteMessage = catchAsync(async (req: Request, res: Response) => {
-  const result = await MessageService.deleteMessageFromDB(req.params.id, req.user.id);
+  const result = await MessageService.deleteMessageFromDB(req.params.id as string, req.user.id);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -64,7 +64,7 @@ const deleteMessage = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateMoneyRequestStatus = catchAsync(async (req: Request, res: Response) => {
-  const { messageId } = req.params;
+  const { messageId } = req.params as Record<string, string>;
   const { status } = req.body;
   const result = await MessageService.updateMoneyRequestStatusToDB(messageId, req.user, status);
 

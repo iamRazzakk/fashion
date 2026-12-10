@@ -40,7 +40,7 @@ export const getPaymentsController = catchAsync(async (req: Request, res: Respon
 
 // get payment by id
 export const getPaymentByIdController = catchAsync(async (req: Request, res: Response) => {
-  const id = req.params.id;
+  const id = req.params.id as string;
   const payment = await PaymentService.getPaymentById(id);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
